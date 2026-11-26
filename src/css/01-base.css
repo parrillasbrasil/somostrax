@@ -1,0 +1,117 @@
+/* SOMOSTRAX, consultoria de IA e operações: base
+   Conceito: "o relatório marcado". Papel frio e tinta preta; caneta vermelha circula o problema, marca-texto verde (cor da marca) mostra o que muda.
+   Seções claras (papel) alternam com seções escuras (.dk). O verde nunca é cor de texto sobre papel: ali ele é só marca-texto. */
+@font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(../fonts/space-grotesk.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  --paper:#EDEFE9;--paper2:#E1E4DA;--sheet:#FAFAF7;--ink:#0C0D0B;
+  --bg:var(--paper);--bg2:var(--paper2);--fg:var(--ink);
+  --dim:#4F5449;
+  --line:rgba(12,13,11,.2);--line2:rgba(12,13,11,.09);
+  --hi:#B4FA03;--pen:#D2381F;
+  --btn-bg:var(--ink);--btn-fg:#F1F2EE;--btn-hv:var(--hi);--btn-hvf:var(--ink);
+  --ff-d:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+  --ff-b:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ff-s:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --g:clamp(18px,4vw,56px);
+  --gl:max(var(--g),env(safe-area-inset-left,0px));--gr:max(var(--g),env(safe-area-inset-right,0px));
+  --hh:68px;
+  --cut:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --sec:clamp(64px,9vw,136px);
+  color-scheme:light;
+}
+/* seções e blocos escuros: só trocam os tokens */
+.dk{
+  --bg:#0B0C0A;--bg2:#151711;--fg:#F1F2EE;--dim:#A6AB9E;
+  --line:rgba(241,242,238,.22);--line2:rgba(241,242,238,.09);
+  --btn-bg:var(--hi);--btn-fg:var(--ink);--btn-hv:#F1F2EE;--btn-hvf:var(--ink);
+  background:var(--bg);color:var(--fg);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 16px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--ff-b);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;text-rendering:optimizeLegibility}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
+::selection{background:var(--hi);color:var(--ink)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:20000;background:var(--hi);color:var(--ink);padding:12px 16px;font-weight:700;transition:top .2s}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+
+/* ---------- tipografia ---------- */
+.h1,.h2,.h3{font-family:var(--ff-d);font-weight:800;font-stretch:112%;line-height:1.03;letter-spacing:-.022em;text-wrap:balance}
+.h1{font-size:clamp(2.3rem,5.6vw,5.4rem)}
+.h2{font-size:clamp(1.9rem,4vw,3.7rem)}
+.h3{font-size:clamp(1.2rem,1.7vw,1.6rem);font-stretch:104%;line-height:1.15;letter-spacing:-.012em}
+.lead{font-size:clamp(1.1rem,1.4vw,1.32rem);line-height:1.55;max-width:44ch;text-wrap:pretty}
+.copy{max-width:62ch;text-wrap:pretty}
+.copy p+p{margin-top:1em}
+.dim{color:var(--dim)}
+.hi{color:var(--hi)}
+.pen{font-family:var(--ff-s);font-style:italic;font-weight:400;color:var(--pen)}
+.small{font-size:.92rem;line-height:1.5}
+
+/* marca-texto: o traço verde que aparece quando a seção entra na tela (só em seções de papel) */
+mark.mk{background:linear-gradient(var(--hi),var(--hi)) 0 86%/100% .64em no-repeat;color:var(--ink);padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js mark.mk{background-size:0 .64em;transition:background-size .8s var(--ease) var(--d,0s)}
+.js .in mark.mk,.js mark.mk.in{background-size:100% .64em}
+
+/* ---------- layout ---------- */
+.w{width:100%;max-width:1320px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.sec{position:relative;padding-block:var(--sec)}
+.sec--alt{background:var(--bg2)}
+.sec-h{display:grid;gap:clamp(14px,1.8vw,24px);margin-bottom:clamp(32px,5vw,64px);max-width:60rem}
+.row{display:flex;gap:14px 18px;flex-wrap:wrap;align-items:center}
+
+/* ---------- botões e links ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 1.5em;font:700 1rem/1.1 var(--ff-b);background:var(--btn-bg);color:var(--btn-fg);clip-path:var(--cut);transition:background .25s,color .25s;text-align:center}
+.btn:hover,.btn:focus-visible{background:var(--btn-hv);color:var(--btn-hvf)}
+.btn--ghost{background:transparent;color:var(--fg);border:1.5px solid var(--fg);clip-path:none}
+.btn--ghost:hover,.btn--ghost:focus-visible{background:var(--fg);color:var(--bg)}
+.btn--sm{min-height:42px;padding:0 1.15em;font-size:.92rem}
+.btn--lg{min-height:60px;padding:0 1.9em;font-size:1.08rem}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.tlink{font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;transition:background .2s,color .2s}
+.tlink:hover,.tlink:focus-visible{background:var(--hi);color:var(--ink);text-decoration-color:transparent}
+.tag{display:inline-block;padding:.28em .7em;font:700 .84rem/1.25 var(--ff-b);background:var(--hi);color:var(--ink)}
+.tag--line{background:transparent;color:var(--fg);border:1.5px solid var(--fg)}
+
+/* ---------- arte gerada (sempre sobre fundo escuro) ---------- */
+.art{--a-fg:#F1F2EE;--a-dim:#8F9487;position:relative;overflow:hidden;aspect-ratio:4/3;background:
+  linear-gradient(rgba(241,242,238,.06) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(241,242,238,.06) 1px,transparent 1px) 0 0/28px 28px,#0B0C0A}
+.art-svg{position:absolute;inset:3%;width:94%;height:94%;overflow:visible}
+.art-svg .s{fill:none;stroke:var(--a-fg);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.art-svg .d{stroke:var(--a-dim);opacity:.85}
+.art-svg .g{fill:none;stroke:var(--hi);stroke-width:2;vector-effect:non-scaling-stroke}
+.art-svg .gi{fill:none;stroke:#0C0D0B;stroke-width:3;vector-effect:non-scaling-stroke}
+.art-svg .fa{fill:var(--hi);stroke:none}
+.art-svg .fw{fill:var(--a-fg);stroke:none}
+.art-svg .fd{fill:var(--a-dim);stroke:none;opacity:.5}
+.art-svg .fi{fill:#0C0D0B;stroke:none}
+.art-svg .dash{stroke-dasharray:4 6}
+.art-svg *{animation-play-state:paused}
+a:hover .art-svg *,a:focus-visible .art-svg *,.art:hover .art-svg *{animation-play-state:running}
+.art-svg .pulse{animation:pulse 1.3s ease-in-out infinite}
+.art-svg .pulse-r{transform-box:fill-box;transform-origin:center;animation:ripple 2s ease-out infinite}
+.art-svg .orb{transform-origin:240px 180px;animation:spin var(--t,40s) linear infinite}
+.art-svg .cursor-g{animation:cur 4s ease-in-out infinite alternate}
+.art-svg .pk{animation:pk 3s linear infinite;animation-delay:calc(var(--i)*1.5s)}
+.art-svg .pk2{animation:pk2 3s linear infinite;animation-delay:calc(var(--i)*1.5s + .6s)}
+.art-svg .pk3{animation:pk3 3.2s linear infinite;animation-delay:calc(var(--i)*.45s)}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes ripple{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.2);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cur{to{transform:translate(-40px,18px)}}
+@keyframes pk{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(62px);opacity:0}}
+@keyframes pk2{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(56px);opacity:0}}
+@keyframes pk3{0%{transform:translateY(0);opacity:0}20%,80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.art-svg *{animation:none!important}}

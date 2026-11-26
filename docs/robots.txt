@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.somostrax.com.br/sitemap.xml

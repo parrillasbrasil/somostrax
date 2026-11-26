@@ -1,0 +1,31 @@
+/* ================= CASO 01 ================= */
+.case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,88px);align-items:start}
+.case-h{position:sticky;top:calc(var(--hh) + 32px);display:grid;gap:18px;justify-items:start}
+.case-h p{color:var(--dim);max-width:36ch}
+.case-b{display:grid;gap:clamp(28px,4vw,48px)}
+.case-s{display:grid;gap:12px}
+.case-s p{max-width:62ch;text-wrap:pretty}
+.case-n .dl-l li{font-size:1rem;font-weight:500}
+.fig table{width:100%;border-collapse:collapse}
+.fig th,.fig td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px dashed var(--line)}
+.fig th:first-child,.fig td:first-child{padding-left:20px}
+.fig th:last-child,.fig td:last-child{padding-right:20px}
+.fig thead th{font:700 .86rem/1.3 var(--ff-b);color:var(--dim);border-bottom:1.5px solid var(--ink)}
+.fig tbody th{font-weight:600;max-width:15ch}
+.fig td b{font:800 1.05rem/1.25 var(--ff-d);font-stretch:106%}
+.fig .how{font-size:.9rem;color:var(--dim);max-width:30ch}
+.fig tbody tr:last-child th,.fig tbody tr:last-child td{border-bottom:0}
+
+@media (max-width:960px){
+  .case{grid-template-columns:minmax(0,1fr)}
+  .case-h{position:static}
+}
+@media (max-width:700px){
+  .fig thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .fig table,.fig tbody,.fig tr,.fig th,.fig td{display:block}
+  .fig tr{padding:14px 20px;border-bottom:1px dashed var(--line)}
+  .fig tbody tr:last-child{border-bottom:0}
+  .fig th,.fig td{padding:3px 0!important;border:0!important;max-width:none!important}
+  .fig td::before{content:attr(data-l);display:block;font-size:.8rem;color:var(--dim);margin-top:6px}
+  .fig tbody th{font-size:1.05rem}
+}
