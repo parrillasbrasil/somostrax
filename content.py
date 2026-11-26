@@ -250,7 +250,7 @@ PORTES = ["Só eu", "2 a 10 pessoas", "11 a 50 pessoas", "51 a 200 pessoas", "Ma
 INICIO = ["O quanto antes", "Neste mês", "Nos próximos 3 meses", "Só estou conhecendo"]
 
 # ---------------------------------------------------------------- CASO 01 (só o que Giuliano Ascari confirmou em 26/11/2026)
-# Regras: nenhum nome de cartório, nenhuma causa da perda (não detalhar), "alto renome" fora, número de pessoas da equipe não informado.
+# Só o que Giuliano Ascari confirmou em 26/11/2026. O cliente não é identificado.
 CASE01 = dict(
     tag="Caso 01", sector="Cartório de notas",
     title="Do fechamento de um dia inteiro a 40 minutos, num cartório de notas.",

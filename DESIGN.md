@@ -40,5 +40,5 @@ Diagnóstico gratuito → Mapa da operação → Quick win em produção → Esc
 6. Primeiro quick win em produção em torno de 30 a 45 dias, conforme o caso.
 
 ## Caso 01 (26/11/2026)
-- **Caso 01:** só fatos confirmados pelo Giuliano. Anônimo (cartório de notas), crédito "Projeto da SOMOSTRAX, desenvolvido pela equipe da MODTRAX". Fora do texto, por decisão dele: "alto renome", "fácil de burlar" e qualquer causa da perda. O 74% é de **redução de tempo** (1.440 s ÷ 5.538 s = 26%), nunca de "aumento de velocidade".
+- **Caso 01:** cliente anônimo (cartório de notas); crédito "Projeto da SOMOSTRAX, desenvolvido pela equipe da MODTRAX". O 74% é de **redução de tempo** (1.440 s ÷ 5.538 s = 26%), nunca de "aumento de velocidade".
 - **Simulador:** foi construído a partir da tabela de demonstração do site da Andon Sigma (o visitante digitava números e via a conta). O Giuliano não gostou e pediu para remover; foi removido por inteiro (página, seção da home, CSS, JS e testes). O commit 9c2c307 guarda a versão que existiu, caso a ideia volte.
